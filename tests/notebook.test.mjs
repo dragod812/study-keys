@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {PLACEMENTS,windowRect,snapPlacement,cleanScene} from '../src/notebook-core.js';
+import {PLACEMENTS,windowRect,snapPlacement,cleanScene,cleanLayout} from '../src/notebook-core.js';
 import {createRepository} from '../src/repository.js';
 const url='https://notebook.example/article';
 const scene=(text='A drawing')=>({type:'excalidraw',version:2,elements:[{id:'x',type:'text',text,x:1,y:2}],appState:{zoom:{value:1},scrollX:40,scrollY:20},files:{}});
@@ -38,4 +38,12 @@ test('remote scene assets and malformed drawing backups fail before any writes',
 test('quota failures preserve the last saved drawing and report failure',async()=>{
  const disk=storage(),repo=createRepository(disk);const saved=await repo({type:'drawingSave',url,scene:scene('safe'),base:null,title:'Test'});disk.set=async()=>{throw Error('Quota exceeded');};
  await assert.rejects(repo({type:'drawingSave',url,scene:scene('draft'),base:saved.revision}),/Quota/);assert.equal((await repo({type:'drawingLoad',url})).drawing.scene.elements[0].text,'safe');
+});
+
+test('first notebook opens when the native library has no saved layout',async()=>{
+ assert.deepEqual(cleanLayout(null),cleanLayout());
+ const disk=storage();disk.data['notebook-layout']=null;
+ const result=await createRepository(disk)({type:'drawingLoad',url});
+ assert.deepEqual(result.layout,cleanLayout());
+ assert.ok(windowRect(null,1440,900).width>0);
 });

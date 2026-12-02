@@ -4,6 +4,7 @@ export const PLACEMENTS = [
   ['top-left','Top left'],['top-right','Top right'],['bottom-left','Bottom left'],['bottom-right','Bottom right'],['max','Maximize'],
 ];
 export function cleanLayout(raw={}) {
+  raw=raw??{};
   const finite=(v,f)=>Number.isFinite(v)?Math.max(0,Math.min(20000,v)):f;
   return {placement:PLACEMENTS.some(([p])=>p===raw.placement)?raw.placement:'float',
     x:finite(raw.x,80),y:finite(raw.y,60),width:finite(raw.width,900),height:finite(raw.height,650)};
