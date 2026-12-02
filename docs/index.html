@@ -21,12 +21,12 @@
 <a class="cta" href="#setup">Get started</a>
 <a class="cta secondary" href="https://github.com/dragod812/study-keys">View the repository</a>
 <p class="notice">
-<strong>macOS / Linux beta.</strong> Requires Chrome 131+, Python 3.11+, Git, and a separate local helper. Version 1.7.4 adds W to move the current tab into a separate window and improves Markdown review responsiveness and removes unused remote embed script loaders. See the GitHub release for the current package; Chrome Web Store updates are subject to Google’s review. The helper is required for saving.</p>
+<strong>macOS / Linux beta.</strong> Requires Chrome 131+, Python 3.11+, Git, and a separate local helper. Version 1.8.0 adds a standalone agent CLI, visual learning and recall practice, and a single-key media toggle. See the GitHub release for the current package; Chrome Web Store updates are subject to Google’s review. The helper is required for saving.</p>
 </section>
 <section class="release-note">
-<div class="eyebrow">New in 1.7.4</div>
-<h2>Read the draft. Shape the next revision.</h2>
-<p>Review local Markdown and HTML with the same visual labels you use for reading. Comment on sentences, paragraphs or sections, copy a source-aware agent prompt, and see unstaged changes directly in the rendered document. Green underlines mark additions; red strikethrough marks removals. Diagrams remain rendered, and you can stage just the current file from the reader. Your original comment locations stay attached to the reviewed revision.</p>
+<div class="eyebrow">New in 1.8.0</div>
+<h2>Study it. Recall it. Keep moving.</h2>
+<p>Ask your agent to study a page with the self-contained <code>study-keys --skill</code> guide. Keep five learning layers, editable diagrams and numbered flows in the page’s existing notebook. Try short recall questions and a changed case before opening the separate answer key. Press <kbd>.</kbd> in Normal mode to play or pause the current tab’s video or audio.</p>
 <a href="https://github.com/dragod812/study-keys/releases">See the release and downloads →</a>
 </section>
 <div class="palette">
@@ -70,7 +70,7 @@
 <span>Guide</span>
 </div>
 <p>Page marks use <kbd>ma</kbd> and <kbd>'a</kbd>. Capital-letter marks travel across tabs. Press <kbd>i</kbd> to pass keys through to the website; <kbd>Ctrl+C</kbd> returns to Normal mode.</p>
-<p>Use <kbd>gi</kbd>, <kbd>2gi</kbd> or <kbd>3gi</kbd> to focus a field by number, or <kbd>gI</kbd> to label visible text fields. Native <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> move between controls. <kbd>Ctrl+C</kbd> returns to Normal without changing your draft. <kbd>Space p p</kbd> plays or pauses the current page’s video or audio.</p>
+<p>Use <kbd>gi</kbd>, <kbd>2gi</kbd> or <kbd>3gi</kbd> to focus a field by number, or <kbd>gI</kbd> to label visible text fields. Native <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> move between controls. <kbd>Ctrl+C</kbd> returns to Normal without changing your draft. <kbd>.</kbd> plays or pauses the current page’s video or audio; <kbd>Space p p</kbd> also works.</p>
 <p>Normal-mode commands keep the whole key press with Study Keys, so selecting passages does not also activate a media page’s playback shortcuts. Reload open tabs after updating. An older connected tab shows a reload-to-reconnect prompt so you can finish website edits first.</p>
 <p>
 <a href="demo.html">Try the reading demo after installing</a>
@@ -92,7 +92,7 @@
 <p>Press <kbd>Space</kbd> to discover the commands. Type each key in sequence; use <kbd>Esc</kbd> to close a picker.</p>
 <div class="shortcut-table">
 <table>
-<caption>Navigation shortcuts in version 1.7.4</caption>
+<caption>Navigation shortcuts in version 1.8.0</caption>
 <thead>
 <tr>
 <th scope="col">Keys</th>

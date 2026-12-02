@@ -49,6 +49,8 @@ config_path=integration/'mcp-config.json'
 if config_path.is_symlink():raise SystemExit('MCP configuration must not be a symlink.')
 config_path.write_text(json.dumps(config,indent=2)+'\n');config_path.chmod(0o600)
 sys.path.insert(0,str(Path(__file__).parent))
+from install_cli import build_cli
+print('Agent CLI:',build_cli(Path.home()/'.local/bin/study-keys'))
 from setup_clients import configure
 for client in args.client:
     try:

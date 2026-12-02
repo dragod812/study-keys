@@ -23,5 +23,5 @@ export async function toggleMedia(doc=document){
   if(!media)throw Error('No playable video or audio on this page. Open or focus the player first.');
   if(!media.paused&&!media.ended){media.pause();return 'Media paused';}
   try{await media.play();return 'Media playing';}
-  catch{throw Error('The website could not start playback. Use its Play button, then try Space p p again.');}
+  catch{throw Error('The website could not start playback. Use its Play button, then try . or Space p p again.');}
 }

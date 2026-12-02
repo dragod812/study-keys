@@ -3,8 +3,9 @@
 // a fixture; installed-browser rendering is checked separately.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {spawn} from 'node:child_process';
-import {mkdtemp,rm,readdir,readFile} from 'node:fs/promises';
+import {spawn,execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import {mkdtemp,rm,readdir,readFile,writeFile,chmod} from 'node:fs/promises';
 import {createInterface} from 'node:readline';
 import {nativeClient,createDiskStorage} from '../src/disk-storage.js';
 import {createRepository} from '../src/repository.js';
@@ -43,5 +44,24 @@ test('MCP client persists a full study in the existing notebook over both real p
  const folders=await readdir(root+'/pages/study-keys.test'),folder=root+'/pages/study-keys.test/'+folders[0];
  assert.match(await readFile(folder+'/notes.md','utf8'),/Keep my original thought/);assert.match(await readFile(folder+'/drawing.excalidraw','utf8'),/Worked example/);assert.equal(JSON.parse(await readFile(folder+'/agent-runs/wire-learning.json','utf8')).status,'applied');
  await call('undo_study_run',{url,requestId:'wire-learning'});const undone=await call('get_page',{url});assert.equal(undone.page.items.length,1);assert.deepEqual(undone.drawing.scene.elements,[manual]);
+ // Run the distributable CLI over the exact same host/service/store, with a
+ // disposable launcher. This adds the CLI handoff to the real wire regression.
+ const exec=promisify(execFile),cli=root+'/study-keys',launcher=root+'/launch-mcp';
+ await exec('python3',['native/install_cli.py','--output',cli]);
+ await writeFile(launcher,'#!/bin/sh\nexec python3 '+JSON.stringify(process.cwd()+'/native/mcp_server.py')+' --root '+JSON.stringify(root)+'\n');await chmod(launcher,0o700);
+ const cliCall=async(tool,args)=>{
+  const {stdout}=await exec(cli,['--launcher',launcher,'call',tool,'--json',JSON.stringify(args)]);
+  const result=JSON.parse(stdout);assert.equal(result.ok,true);return result.data;
+ };
+ const cliRead=await cliCall('read_page',{url,open:false});
+ assert.equal(cliRead.page.items[0].id,'manual-note');
+ const cliRequest={...request,requestId:'cli-learning',pageRevision:cliRead.pageRevision,drawingRevision:cliRead.drawingRevision,contentHash:cliRead.source.contentHash};
+ assert.equal((await cliCall('apply_study_changes',cliRequest)).run.status,'applied');
+ assert.equal((await cliCall('apply_study_changes',cliRequest)).replayed,true);
+ const cliSaved=await cliCall('get_notebook',{url});
+ assert.equal(cliSaved.page.items.length,4);assert.deepEqual(cliSaved.drawing.scene.elements[0],manual);
+ assert.equal(cliSaved.drawing.scene.elements.filter(e=>e.type==='frame').length,5);
+ await cliCall('undo_study_run',{url,requestId:'cli-learning'});
+ const cliUndone=await cliCall('get_page',{url});assert.equal(cliUndone.page.items.length,1);assert.deepEqual(cliUndone.drawing.scene.elements,[manual]);
  assert.equal(errors,'');
 });

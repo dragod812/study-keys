@@ -14,7 +14,7 @@ for(const type of Object.keys(received))window.addEventListener(type,e=>{
 function toggle(){const a=document.querySelector('audio');if(a.paused)a.play();else a.pause();}
 function report(){const out=document.querySelector('#events');if(!out)return;let a=document.activeElement;while(a?.shadowRoot?.activeElement)a=a.shadowRoot.activeElement;out.textContent=JSON.stringify({focus:a?.getAttribute('aria-label')||a?.id||a?.tagName,selection:String(getSelection()),paused:document.querySelector('audio').paused,shortcutPauses,fullscreenChanges,...received,events});}
 </script></head><body>
-<h1>Focus and playback checks</h1><p>gi first · 2gi second · gI labels editable fields · Ctrl+C leaves a website editor · Space p p plays or pauses.</p>
+<h1>Focus and playback checks</h1><p>gi first · 2gi second · gI labels editable fields · Ctrl+C leaves a website editor · . or Space p p plays or pauses.</p>
 <div id="player" tabindex="-1" aria-label="Test media player"><audio id="audio" loop controls aria-label="Silent test audio"></audio><button id="fullscreen">Fullscreen player</button><button id="exit-fullscreen">Exit fullscreen</button><button id="focus-page">Focus page</button><p>Player text remains available for Study Keys labels in fullscreen.</p></div>
 <label>First field<input aria-label="First field" value="Keep my first draft"></label><label>Second field<textarea aria-label="Second field">Keep my second draft</textarea></label>
 <div id="rich" contenteditable="true" role="textbox" aria-label="Rich text field"><strong>Keep my rich draft</strong></div><div id="shadow"></div>

@@ -30,6 +30,13 @@ test('Insert entry and repeats stay claimed; website-owned keys keep their relea
   h.fire('keydown',' ');h.fire('keydown','c',{ctrlKey:true});h.fire('keyup','c',{ctrlKey:true});h.fire('keyup',' ');
   assert.deepEqual(h.received,[['keydown',' '],['keyup',' ']]);
 });
+test('plain period stays claimed for its full key cycle while shifted punctuation passes through',()=>{
+  const h=harness({onKey:e=>{if(keyOf(e)==='.')consume(e);}});
+  for(const type of ['keydown','keypress','keyup'])assert.equal(h.fire(type,'.',{code:'Period'}).defaultPrevented,true);
+  assert.deepEqual(h.received,[]);
+  for(const type of ['keydown','keypress','keyup'])assert.equal(h.fire(type,'>',{code:'Period',shiftKey:true}).defaultPrevented,false);
+  assert.equal(h.received.length,3);
+});
 test('extension controls isolate site listeners while retaining native text-entry defaults',()=>{
   let ui=true,handled=0;
   const h=harness({ownsUI:()=>ui,onKey:()=>{},onUIKey:e=>{handled++;if(e.key==='Enter')consume(e);}});

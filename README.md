@@ -97,7 +97,7 @@ Marks preserve horizontal and vertical scroll, including independent reading pan
 | `gi` / `2gi` / `3gi` | Focus the first / second / third editable field, including fields below the fold |
 | `gI` (`g`, then Shift+i) | Label visible text fields; type a label to focus that field |
 | `Tab` / `Shift+Tab` in a field | Native next / previous control |
-| `Space p p` | Play / pause the current page’s video or audio |
+| `.` / `Space p p` | Play / pause the current page’s video or audio |
 | `yy` | Copy the current URL (where the browser permits clipboard writes) |
 | `i` | Insert mode: pass keys through, including Escape |
 | `Ctrl+C` in Insert mode or a website field | Return to Normal; leave the focused field without changing its text |
@@ -131,7 +131,7 @@ Search results and the 100-entry reading jumplist are session-only. Cross-tab se
 
 **Optional native vertical-tabs toggle:** update the helper, then opt in with `python3 install.py --extension-id YOUR_EXTENSION_ID --enable-vertical-tabs`. On macOS, Chrome needs Accessibility access in System Settings. The fixed action operates only while Google Chrome is foreground and only clicks its native **Expand Tabs / Collapse Tabs** button; enable vertical tabs in Chrome first. It never falls back to opening the Study Keys notes panel. Linux and Codex’s in-app browser have no supported native toggle in this build. To disable the optional integration, remove `~/.study-keys/.integration/vertical-tabs-enabled`. The default helper setup does not enable this action.
 
-On media websites, Normal-mode commands such as **Space**, **v → Space**, and **f** belong to Study Keys for the entire key press, including release. They do not also trigger the page’s playback or fullscreen shortcuts. Use **Space p p** to play or pause the current page’s media without leaving Normal mode. A large paused player takes precedence over muted hover previews; playing audible media remains available when scrolled out of view. Fullscreen players retain the shortcut menu and labels. To use website shortcuts such as YouTube’s Space or k, press **i** for Insert mode; **Ctrl+C** returns to Normal. Focused native media controls and website editors keep their own keys. **Reload existing tabs after updating** so the early keyboard handler is installed before site listeners.
+On media websites, Normal-mode commands such as **Space**, **v → Space**, and **f** belong to Study Keys for the entire key press, including release. They do not also trigger the page’s playback or fullscreen shortcuts. Press **.** to play or pause the current page’s media without leaving Normal mode; **Space p p** also works. Holding the key does not toggle repeatedly. A large paused player takes precedence over muted hover previews; playing audible media remains available when scrolled out of view. Fullscreen players retain the shortcut menu and labels. To use website shortcuts such as YouTube’s Space or k, press **i** for Insert mode; **Ctrl+C** returns to Normal. Focused native media controls and website editors keep their own keys. **Reload existing tabs after updating** so the early keyboard handler is installed before site listeners.
 
 On Hello Interview, Study Keys follows article changes without requiring a reload between articles. Use **s** to find an article or an expandable solution, **gi** / **gI** for comment and search fields, and **Ctrl+C** to return to reading. The site's **Cmd+K** search keeps working. Section jumps, saved highlights and the notebook use the current article URL; an already-open notebook stays attached to the article where it was opened until you close it.
 
@@ -217,7 +217,7 @@ If a tab was open during an update, the badge changes to **Study Keys updated ·
 
 Main commits automatically run checks and build downloadable Chrome packages. Marketplace submission uses a keyless Google identity and waits for existing reviews. See [release automation](release/automation.md) for setup and deployment status semantics.
 
-Requires Node 20+ and Chrome 131+ (Chrome desktop).
+Requires Node 20+, Python 3.11+ (companion/CLI packaging), and Chrome 131+ (Chrome desktop).
 
 ```sh
 cd chrome-extension
@@ -252,6 +252,31 @@ In Normal mode, press `d` to label visible links directly on the page, just like
 
 Arrow keys or Ctrl-d/u scroll to more links while keeping the current list. Labels follow layout changes and keep their codes while their link remains unchanged. Hidden, obscured, collapsed, editor-owned, and executable pseudo-links are excluded. Clipboard failures leave the list intact and do not mark the failed link as copied. Full query strings and fragments are preserved.
 
+
+## Visual learning skills
+
+The [Learn by Layers skill](skills/learn-by-layers/SKILL.md) teaches a topic in five progressive layers and follows up with recall, feedback, and spaced review. Invoke `$learn-by-layers` with a topic or source, or ask it to quiz you on a prior lesson. Use `--full` to get all useful layers at once. A full Study Keys study saves the layers in the page's existing editable notebook and puts practice prompts and answers in separate page notes. The standalone `study-keys --skill` manual includes the same practice steps.
+
+Install the optional standalone skill with `npm run install:learning-skill` from this checkout, or `python3 install_skill.py --skill learn-by-layers` from the extracted companion ZIP. It uses the same backup-preserving installer as Study Keys and needs no browser connection. Study Keys works independently; installing this additional skill is optional.
+
+## Agent CLI
+
+The companion installs `~/.local/bin/study-keys`. Add `~/.local/bin` to PATH.
+For a CLI-only install from this checkout, run `npm run install:cli`; from the extracted companion ZIP, run `python3 install_cli.py`. No npm dependencies or MCP client configuration are needed to use the CLI. Python 3.11+ and the connected local companion are required for live operations.
+
+```sh
+study-keys --skill                     # bundled agent manual; works offline
+study-keys --help
+study-keys tools                       # exact bundled tool schemas; offline
+study-keys schema create_highlight
+study-keys status                      # companion/browser diagnosis
+study-keys read 'https://example.com/article' --open > page.json
+study-keys call create_highlight --file change.json
+```
+
+The self-contained `--skill` manual includes the runnable `change.json` generator, explicit URL/browser selection, drawing operations, revision/retry rules and read-back verification. Reads require an already-open page unless `--open` is specified. `--browser ID` selects a returned browser bridge; the bridge selects matching tabs by canonical URL, not a guessed tab ID. Enable **Allow connected local AI agents** in extension setup before live operations. Status exits 3 when disconnected.
+
+Ordinary commands return one JSON `{ok,data}` envelope (errors: `{ok:false,error:{code,message,hint}}`). Exit codes: 0 success, 1 operation/local error, 2 invalid arguments, 3 companion/connection, 4 revision conflict, 5 uncertain outcome. `--launcher /absolute/launch-mcp` goes before the subcommand for another installation. Mutations use the same MCP tools and native store as the extension; they retain quote grounding, revision protection, idempotent request IDs and scoped undo. No source-document editing or separate annotation database is added. `call render_notebook --json '{"url":"https://example.com/article"}' --image notebook.png` saves a PNG without overwriting an existing file.
 
 ## AI agents and the existing notebook (1.6.0)
 
@@ -297,7 +322,7 @@ Run `npm test` and `npm run test:native` for unit, persistence, installer and re
 
 Use `gI` when you can see several text boxes and want to choose one directly. Use a count such as `3gi` to reach a field below the fold. Hidden, disabled, read-only and non-text inputs are skipped; rich-text editors and open shadow-root fields are supported. `Ctrl+C` leaves the focused website field with its contents intact. Study Keys’ own note editors and embedded drawing frames keep their existing save/close controls.
 
-`Space p p` controls one HTML video/audio element in the current page; cross-origin embedded players and other tabs are outside this shortcut’s scope. Normal-mode shortcut keydown, keypress and keyup events remain isolated from website player shortcuts. Shift and Caps Lock no longer cancel a command prefix before an uppercase key.
+`.` or `Space p p` controls one HTML video/audio element in the current page; cross-origin embedded players and other tabs are outside this shortcut’s scope. Normal-mode shortcut keydown, keypress and keyup events remain isolated from website player shortcuts. Shift and Caps Lock no longer cancel a command prefix before an uppercase key.
 
 ## Review local documents
 

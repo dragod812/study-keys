@@ -1,5 +1,20 @@
 # Study Keys release status
 
+## 1.8.0 candidate — 2026-12-02
+
+Built and locally checked: 139 JavaScript tests, 50 native tests, packaging/MV3
+audit and zero known production dependency vulnerabilities. Local companion/CLI
+and Study Keys skill are updated; reading data is preserved. Chrome's installed
+extension still reports 1.7.4. The requested physical-key Chrome check is blocked
+by an unavailable Computer Use host. The candidate has not been pushed or
+submitted. See [current verification and outstanding gate](release-1.8.0-verification.md).
+
+The latest scheduled workflow on the previous main commit reported
+**Chrome Web Store 1.7.4.36: published** on December 2 ([run](https://github.com/dragod812/study-keys/actions/runs/46812024609)).
+The older dashboard records below are historical; they do not describe 1.8.0.
+
+## Earlier delivery records
+
 - Chrome Web Store published version: 1.6.1 (last verified October 22, 2026)
 - GitHub release: 1.7.1. The website, installed Chrome build and helper are updated and tested. Chrome Web Store 1.7.1 is pending review, submitted October 22, 2026 with automatic publication after approval.
 - Previous Web Store submission: 1.7.0 was canceled October 22, 2026 to submit the tested 1.7.1 replacement. The published 1.6.1 listing remains available.

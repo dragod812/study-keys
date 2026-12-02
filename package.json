@@ -1,6 +1,6 @@
 {
   "name": "study-keys",
-  "version": "1.7.4",
+  "version": "1.8.0",
   "private": true,
   "type": "module",
   "devDependencies": {
@@ -20,7 +20,9 @@
     "review:open": "npm --prefix ../herdr-markdown-review run review:open --",
     "test:herdr-review": "npm --prefix ../herdr-markdown-review test",
     "test:herdr-native": "npm --prefix ../herdr-markdown-review run test:native",
-    "review:default": "npm --prefix ../herdr-markdown-review run review:default --"
+    "review:default": "npm --prefix ../herdr-markdown-review run review:default --",
+    "install:cli": "python3 native/install_cli.py",
+    "install:learning-skill": "python3 native/install_skill.py --skill learn-by-layers"
   },
   "dependencies": {
     "@excalidraw/excalidraw": "0.18.1",

@@ -37,6 +37,22 @@ class SkillInstallerTests(unittest.TestCase):
             self.assertEqual(snapshot(target), snapshot(bundled_skill()))
             self.assertFalse(Path(result['backup']).is_relative_to(base / 'skills'))
 
+    def test_learning_skill_install_and_update_preserve_the_other_skill(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp);install_skill(codex_home=base)
+            study = snapshot(base / 'skills/study-keys')
+            result = install_skill(codex_home=base, name='learn-by-layers')
+            target = base / 'skills/learn-by-layers'
+            self.assertEqual(result['status'], 'installed')
+            self.assertEqual(snapshot(target), snapshot(bundled_skill('learn-by-layers')))
+            self.assertEqual(install_skill(codex_home=base, name='learn-by-layers')['status'], 'unchanged')
+            (target / 'personal.txt').write_text('Keep my learning preferences')
+            previous = snapshot(target)
+            updated = install_skill(codex_home=base, name='learn-by-layers')
+            self.assertEqual(snapshot(Path(updated['backup'])), previous)
+            self.assertFalse(Path(updated['backup']).is_relative_to(base / 'skills'))
+            self.assertEqual(snapshot(base / 'skills/study-keys'), study)
+
     def test_failed_replacement_restores_the_previous_skill(self):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp);install_skill(codex_home=base)
@@ -70,9 +86,13 @@ class SkillInstallerTests(unittest.TestCase):
             base = Path(temp);bundle = base / 'extracted companion';bundle.mkdir()
             shutil.copyfile(Path(__file__).with_name('install_skill.py'), bundle / 'install_skill.py')
             shutil.copytree(bundled_skill(), bundle / 'skills/study-keys')
+            shutil.copytree(bundled_skill('learn-by-layers'), bundle / 'skills/learn-by-layers')
             target = base / 'codex config'
             result = subprocess.run([sys.executable, str(bundle / 'install_skill.py'), '--codex-home', str(target)], cwd=base, capture_output=True, text=True, check=True)
             self.assertIn('skill installed', result.stdout)
+            self.assertEqual(snapshot(target / 'skills/study-keys'), snapshot(bundled_skill()))
+            subprocess.run([sys.executable, str(bundle / 'install_skill.py'), '--skill', 'learn-by-layers', '--codex-home', str(target)], cwd=base, capture_output=True, text=True, check=True)
+            self.assertEqual(snapshot(target / 'skills/learn-by-layers'), snapshot(bundled_skill('learn-by-layers')))
             self.assertEqual(snapshot(target / 'skills/study-keys'), snapshot(bundled_skill()))
 
 

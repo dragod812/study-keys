@@ -531,7 +531,7 @@ function start() {
     {keys:['g','$'],label:'Last browser tab',run:()=>attempt(()=>request({type:'navigate',action:'last'}))},
     {keys:['g','i'],label:'Focus a text field · gi first, 2gi second',run:(count=1)=>{const fields=editableFields(),target=fields[count-1];if(target){activate(target);say(`Field ${count} of ${fields.length} · Tab / Shift+Tab move · Ctrl+C returns to Normal`);}else say(fields.length?`Only ${fields.length} editable fields on this page. Use gI to choose a visible field.`:'No editable field found.');}},
     {keys:['g','I'],label:'Label visible text fields · choose one to focus',run:()=>linkHints(false,true)},
-    {keys:['Space','p','p'],label:'Play / pause this page’s video or audio',hint:'Play / pause media',run:()=>attempt(async()=>say(await toggleMedia()))},
+    ...[['.'],['Space','p','p']].map(keys=>({keys,label:'Play / pause this page’s video or audio',hint:'Play / pause media',run:()=>attempt(async()=>say(await toggleMedia()))})),
     {keys:['y','y'],label:'Copy the current URL',run:()=>attempt(async()=>{await navigator.clipboard.writeText(documentURL());say('URL copied');})},
     {keys:['/'],label:'Find literal text · individual occurrences',run:navigation.literal},
     {keys:['n'],label:'Next text match',run:count=>attempt(()=>navigation.nextMatch(1,count))},

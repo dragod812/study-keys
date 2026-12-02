@@ -1,0 +1,4 @@
+interface:
+  display_name: "Learn by Layers"
+  short_description: "Learn in layers with recall and practice"
+  default_prompt: "Use $learn-by-layers to teach this topic, then help me recall it and apply it to a new case."
