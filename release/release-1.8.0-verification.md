@@ -1,4 +1,4 @@
-# Study Keys 1.8.0 release candidate — 2026-12-02
+# Study Keys 1.8.0 verification — 2026-12-03
 
 ## Intent and scope
 
@@ -63,25 +63,62 @@ and was deliberately preserved. The installer refuses symlink destinations.
 SHA256 comparison confirms all **40 existing reading-data files are unchanged**
 after local installation. The companion and native-manifest backup is outside
 the repository, under /tmp/study-keys-1.8.0-local-backup-20261202T093646Z.
-The installed CLI reports companion 1.8.0 and the existing Chrome bridge 1.7.4.
-The Chrome extension candidate has not yet been activated.
+At the December 2 preparation checkpoint, the installed CLI reported companion
+1.8.0 and the Chrome bridge still reported 1.7.4. The completed installation
+and live checks below supersede that checkpoint.
 
-## Outstanding Chrome gate and delivery state
+## Installed Chrome verification — 2026-12-03
 
-Computer Use fails before any UI operation: **Sky Computer Use native pipe
-startup failed** and **browser access host is unavailable**. Retrying app access
-and resetting/re-inventorying Computer Use still returned no usable surfaces.
-The user has been asked to reconnect it. No unrelated tab was accessed or
-reloaded, no browser setting changed, and no live keyboard result is claimed.
+Restarting the agent session restored native Computer Use. The separate browser
+tab connector remained unavailable, so all UI actions used native Chrome controls.
+No user browsing tab was reloaded or closed. Test tabs were disposable localhost
+fixtures with preview-script injection explicitly disabled (`installed=1`).
 
-Required fresh Chrome checks once control is restored: activate the candidate;
-open a disposable local media fixture; press . to play and again to pause; hold
-it to check one toggle; type . in website fields and Insert mode; verify the
-legacy Space p p path and visible no-player error; verify the guide and notebook
-opening. Use the CLI only on the disposable fixture for read/save/render/undo.
+- Activated the built extension under the original public key/ID. On the media
+  fixture, . started playback (paused=false), a second . paused it (paused=true).
+  A 1.5-second held press left it playing. Website keydown/keypress/keyup counters
+  stayed zero for handled commands; no website Space/fullscreen shortcut fired.
+- Typed . in First field: the original draft gained a literal period and media
+  stayed paused. In Insert mode the website received period's full key cycle,
+  with playback unchanged. Ctrl+C returned to Normal. Shift+period passed through
+  as >. The legacy Space p p action still started playback.
+- Filtered the actual in-app guide for "play": both . and Space p p appeared.
+- Opened the first editable Excalidraw notebook successfully, observed local save,
+  and closed it through Save and close. A page without media displayed the
+  expected visible "No playable video or audio" message.
+- Through the installed CLI/native/real Chrome bridge, read a fresh exact fixture
+  URL, saved one grounded highlight, two separate recall/answer notes, and all
+  five native learning frames (21 elements). Read-back confirmed 3 annotations
+  and 5 frames. Rendered the notebook and inspected the actual PNG. Corrected
+  the fixture's tight compiler edge-label placement with a scoped native patch;
+  the final numbered label, arrow and neutral/green states are legible.
+- Undid only the layout run and study run, in reverse order. Final read-back:
+  **zero annotations, zero drawing elements**. Empty fixture metadata/undone
+  receipts remain as normal audit history. All test tabs were closed.
+- The first duplicate-URL test hit the expected active-edit/save guard and was
+  not forced. A uniquely identified fresh fixture completed the live test.
+  Final fixture URL:
+  `http://127.0.0.1:8788/fixtures/focus-media.html?installed=1&release=1.8.0-cli-final`.
+- Reloading the old unpacked path showed stale 1.7.1 metadata despite executing
+  the new shortcut. Loading the byte-identical build from the versioned
+  `~/.local/share/study-keys/chrome-1.8.0` directory resolved it. Chrome details
+  now show **1.8.0**, the original **jcjililghkknjbifgcnnkipiblmmmhid** ID and
+  retained site/file/incognito settings. CLI status independently reports
+  companion **1.8.0** and browser extension **1.8.0**. No new permissions added.
+- Hash comparison after live testing confirms all **40 pre-existing reading-data
+  files are unchanged**. No user notes/highlights/drawings were removed.
 
-The release candidate is built and locally checked. **Not yet pushed, uploaded,
-submitted or published.** Main is still based on 8dd1ccf, fetched December 2.
-The latest pre-release scheduled workflow (46812024609) reported
-**Chrome Web Store 1.7.4.36: published**. This is evidence for the old release,
-not delivery of 1.8.0. Main push is held pending the requested fresh Chrome test.
+[Inspected notebook PNG](1.8.0-notebook-verification.png).
+Local requests/receipts: `/tmp/study-keys-1.8.0-live-*`.
+The replaced unpacked folder is backed up at
+`~/.local/share/study-keys/backup-before-1.8.0-20261203T060659Z`.
+AI access remains on per the user's explicit preference.
+
+## Delivery
+
+Implementation checkpoint tested: `5a47b84` (plus its prerequisite `a47d1c9`).
+The subsequent verification commit changes release evidence only. The requested
+Chrome gate is complete; release is authorized through the existing main-push
+workflow. GitHub publication and Google approval are distinct states. See the
+[1.8.0 release](https://github.com/dragod812/study-keys/releases/tag/v1.8.0)
+for publication receipts and the linked hosted workflow result.

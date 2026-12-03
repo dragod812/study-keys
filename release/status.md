@@ -1,17 +1,21 @@
 # Study Keys release status
 
-## 1.8.0 candidate — 2026-12-02
+## 1.8.0 — verified 2026-12-03
 
-Built and locally checked: 139 JavaScript tests, 50 native tests, packaging/MV3
-audit and zero known production dependency vulnerabilities. Local companion/CLI
-and Study Keys skill are updated; reading data is preserved. Chrome's installed
-extension still reports 1.7.4. The requested physical-key Chrome check is blocked
-by an unavailable Computer Use host. The candidate has not been pushed or
-submitted. See [current verification and outstanding gate](release-1.8.0-verification.md).
+The local Chrome extension and companion/CLI are updated to **1.8.0** under the
+original extension ID. Live Chrome checks passed for plain-period playback,
+typing/Insert mode, the shortcut guide and editable notebook opening. The
+installed CLI saved, rendered, verified and scoped-undid a disposable five-layer
+study. All 40 pre-existing reading-data files remain unchanged.
 
-The latest scheduled workflow on the previous main commit reported
-**Chrome Web Store 1.7.4.36: published** on December 2 ([run](https://github.com/dragod812/study-keys/actions/runs/46812024609)).
-The older dashboard records below are historical; they do not describe 1.8.0.
+Automated checks: 139 JavaScript tests, 50 native tests, production packaging/MV3
+audit, valid skills and zero known production dependency vulnerabilities.
+See [verification](release-1.8.0-verification.md) and
+[release/downloads](https://github.com/dragod812/study-keys/releases/tag/v1.8.0).
+The release page records the hosted CI and Web Store submission result; Google
+approval/publication is separate from GitHub delivery.
+
+The earlier records below are historical.
 
 ## Earlier delivery records
 

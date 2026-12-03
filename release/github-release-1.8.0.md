@@ -8,4 +8,4 @@ Study Keys 1.8.0 adds an installable agent CLI, richer visual learning, and plai
 
 Update the local companion from this release to install the CLI and current native components. Add **~/.local/bin** to PATH, reload the extension and refresh safe-to-reload reading tabs. Existing notes, drawings, registration IDs and client settings are preserved. No new Chrome permissions are added.
 
-Release-candidate verification and any outstanding gates are recorded in **release/release-1.8.0-verification.md**. A GitHub package, Web Store submission and Google approval are separate delivery states.
+Verified with 139 JavaScript tests, 50 native tests, a production package/MV3 audit, and live installed-Chrome playback/typing/notebook plus CLI save/render/undo checks. The local extension and companion both report 1.8.0. Details: **release/release-1.8.0-verification.md**. A GitHub package, Web Store submission and Google approval are separate delivery states.
